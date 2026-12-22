@@ -94,6 +94,10 @@ class SubmissionTests(unittest.TestCase):
         self.change(self.settings, "guid: 000", "guid: 0")
         self.reject("scene format")
 
+    def test_disabled_entry_point(self):
+        self.change(self.settings, "enabled: 1", "enabled: 0")
+        self.reject("startup scene")
+
 
 if __name__ == "__main__":
     unittest.main()
