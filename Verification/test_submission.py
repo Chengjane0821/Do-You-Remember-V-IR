@@ -107,6 +107,10 @@ class SubmissionTests(unittest.TestCase):
         self.change(self.settings, entry, entry.replace("enabled: 1", "enabled: 0"))
         self.reject("missing destinations")
 
+    def test_missing_final_house(self):
+        self.change(self.settings, "AbandonedHouse", "UnusedHouse")
+        self.reject("AbandonedHouse")
+
 
 if __name__ == "__main__":
     unittest.main()
