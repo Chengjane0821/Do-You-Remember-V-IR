@@ -164,6 +164,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("raspberry_pi/models/model.pt")
         self.reject("Model weight")
 
+    def test_nested_onnx_weights(self):
+        self.tracked.add("raspberry_pi/models/custom/model.onnx")
+        self.reject("Model weight")
+
 
 if __name__ == "__main__":
     unittest.main()
