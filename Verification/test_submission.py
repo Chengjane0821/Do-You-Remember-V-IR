@@ -102,6 +102,11 @@ class SubmissionTests(unittest.TestCase):
         self.change(self.settings, "Assets/Scenes/", "Assets/Other/")
         self.reject("startup scene")
 
+    def test_disabled_house(self):
+        entry = f"enabled: 1\n    path: {self.paths[1]}"
+        self.change(self.settings, entry, entry.replace("enabled: 1", "enabled: 0"))
+        self.reject("missing destinations")
+
 
 if __name__ == "__main__":
     unittest.main()
