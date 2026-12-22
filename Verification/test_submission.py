@@ -243,6 +243,11 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "6000.0.80f1 [guide](說明.md)")
         self.check()
 
+    def test_file_with_spaces(self):
+        self.write("Team Notes.md", "")
+        self.write("README.md", "6000.0.80f1 [guide](Team Notes.md)")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
