@@ -78,6 +78,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("Packages/packages-lock.json", '{"dependencies": {}}')
         self.reject("Missing from Unity package lock")
 
+    def test_transitive_package_in_lock(self):
+        self.write("Packages/packages-lock.json", '{"dependencies": {"core": {}, "extra": {}}}')
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
