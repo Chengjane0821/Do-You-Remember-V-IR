@@ -216,6 +216,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "6000.0.80f1 [guide](#setup)")
         self.check()
 
+    def test_file_anchor(self):
+        self.write("README.md", "6000.0.80f1 [guide](README.md#setup)")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
