@@ -196,6 +196,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Verification/run.status")
         self.reject("Test state")
 
+    def test_backup_save(self):
+        self.tracked.add("Verification/save.json.bak")
+        self.reject("Test state")
+
 
 if __name__ == "__main__":
     unittest.main()
