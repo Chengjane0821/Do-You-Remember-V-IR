@@ -66,6 +66,10 @@ class SubmissionTests(unittest.TestCase):
     def test_valid_minimal_project(self):
         self.check()
 
+    def test_outdated_unity_version(self):
+        self.write("README.md", "Unity 2022")
+        self.reject("documented Unity version")
+
 
 if __name__ == "__main__":
     unittest.main()
