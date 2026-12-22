@@ -132,6 +132,10 @@ class SubmissionTests(unittest.TestCase):
         (self.root / self.paths[-1]).unlink()
         self.reject("Scene does not exist")
 
+    def test_mismatched_scene_metadata(self):
+        self.write(self.paths[1] + ".meta", "guid: " + "f" * 32)
+        self.reject("Incorrect GUID")
+
 
 if __name__ == "__main__":
     unittest.main()
