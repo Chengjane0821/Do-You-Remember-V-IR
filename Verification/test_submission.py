@@ -180,6 +180,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Assets/Thumbs.db")
         self.reject("Local artifact")
 
+    def test_office_lock(self):
+        self.tracked.add("Slides/~$deck.pptx")
+        self.reject("Local artifact")
+
 
 if __name__ == "__main__":
     unittest.main()
