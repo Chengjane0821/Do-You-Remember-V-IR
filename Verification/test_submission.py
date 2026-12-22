@@ -229,6 +229,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "6000.0.80f1 [guide](local.md)")
         self.reject("untracked link")
 
+    def test_tracked_directory(self):
+        self.write("README.md", "6000.0.80f1 [guide](Assets/Scenes)")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
