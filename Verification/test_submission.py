@@ -200,6 +200,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Verification/save.json.bak")
         self.reject("Test state")
 
+    def test_temporary_save(self):
+        self.tracked.add("Verification/house-test-save.json")
+        self.reject("Test state")
+
 
 if __name__ == "__main__":
     unittest.main()
