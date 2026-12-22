@@ -140,6 +140,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.remove(self.paths[1])
         self.reject("Untracked scene")
 
+    def test_untracked_meta(self):
+        self.tracked.remove(self.paths[2] + ".meta")
+        self.reject("Untracked scene")
+
 
 if __name__ == "__main__":
     unittest.main()
