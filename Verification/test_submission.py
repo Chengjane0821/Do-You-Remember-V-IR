@@ -224,6 +224,11 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "6000.0.80f1 [guide](missing.md)")
         self.reject("missing")
 
+    def test_untracked_document(self):
+        self.write("local.md", "", tracked=False)
+        self.write("README.md", "6000.0.80f1 [guide](local.md)")
+        self.reject("untracked link")
+
 
 if __name__ == "__main__":
     unittest.main()
