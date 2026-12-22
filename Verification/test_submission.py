@@ -192,6 +192,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Verification/run-progress.txt")
         self.reject("Test state")
 
+    def test_automation_status(self):
+        self.tracked.add("Verification/run.status")
+        self.reject("Test state")
+
 
 if __name__ == "__main__":
     unittest.main()
