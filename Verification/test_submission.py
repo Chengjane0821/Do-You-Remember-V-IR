@@ -148,6 +148,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("raspberry_pi/.env")
         self.reject("Local Pi")
 
+    def test_camera_evidence(self):
+        self.tracked.add("raspberry_pi/evidence/day/frame.jpg")
+        self.reject("Local Pi")
+
 
 if __name__ == "__main__":
     unittest.main()
