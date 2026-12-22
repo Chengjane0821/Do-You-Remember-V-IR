@@ -188,6 +188,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Assets/.mayaSwatches/file.swatch")
         self.reject("Local artifact")
 
+    def test_test_progress(self):
+        self.tracked.add("Verification/run-progress.txt")
+        self.reject("Test state")
+
 
 if __name__ == "__main__":
     unittest.main()
