@@ -119,6 +119,10 @@ class SubmissionTests(unittest.TestCase):
         self.add_scene("Assets/Other/eldershouse.unity")
         self.reject("Ambiguous")
 
+    def test_disabled_duplicate_scene(self):
+        self.add_scene("Assets/Other/EldersHouse.unity", enabled=0)
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
