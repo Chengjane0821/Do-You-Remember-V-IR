@@ -172,6 +172,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("raspberry_pi/models/README.md")
         self.check()
 
+    def test_finder_metadata(self):
+        self.tracked.add("Assets/.DS_Store")
+        self.reject("Local artifact")
+
 
 if __name__ == "__main__":
     unittest.main()
