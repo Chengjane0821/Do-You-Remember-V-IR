@@ -204,6 +204,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Verification/house-test-save.json")
         self.reject("Test state")
 
+    def test_final_report(self):
+        self.tracked.add("Verification/run-results.xml")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
