@@ -220,6 +220,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "6000.0.80f1 [guide](README.md#setup)")
         self.check()
 
+    def test_missing_document(self):
+        self.write("README.md", "6000.0.80f1 [guide](missing.md)")
+        self.reject("missing")
+
 
 if __name__ == "__main__":
     unittest.main()
