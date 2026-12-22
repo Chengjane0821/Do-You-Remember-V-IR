@@ -136,6 +136,10 @@ class SubmissionTests(unittest.TestCase):
         self.write(self.paths[1] + ".meta", "guid: " + "f" * 32)
         self.reject("Incorrect GUID")
 
+    def test_untracked_scene(self):
+        self.tracked.remove(self.paths[1])
+        self.reject("Untracked scene")
+
 
 if __name__ == "__main__":
     unittest.main()
