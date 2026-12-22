@@ -115,6 +115,10 @@ class SubmissionTests(unittest.TestCase):
         self.add_scene("Assets/Other/EldersHouse.unity")
         self.reject("Ambiguous")
 
+    def test_case_insensitive_scene_collision(self):
+        self.add_scene("Assets/Other/eldershouse.unity")
+        self.reject("Ambiguous")
+
 
 if __name__ == "__main__":
     unittest.main()
