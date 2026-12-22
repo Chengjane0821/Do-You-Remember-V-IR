@@ -111,6 +111,10 @@ class SubmissionTests(unittest.TestCase):
         self.change(self.settings, "AbandonedHouse", "UnusedHouse")
         self.reject("AbandonedHouse")
 
+    def test_duplicate_scene_in_another_folder(self):
+        self.add_scene("Assets/Other/EldersHouse.unity")
+        self.reject("Ambiguous")
+
 
 if __name__ == "__main__":
     unittest.main()
