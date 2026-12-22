@@ -86,6 +86,10 @@ class SubmissionTests(unittest.TestCase):
         self.write(self.settings, "")
         self.reject("scene format")
 
+    def test_invalid_scene_flag(self):
+        self.change(self.settings, "enabled: 1", "enabled: 2")
+        self.reject("scene format")
+
 
 if __name__ == "__main__":
     unittest.main()
