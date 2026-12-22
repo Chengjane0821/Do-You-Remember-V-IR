@@ -160,6 +160,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("raspberry_pi/app/evidence.py")
         self.check()
 
+    def test_torch_weights(self):
+        self.tracked.add("raspberry_pi/models/model.pt")
+        self.reject("Model weight")
+
 
 if __name__ == "__main__":
     unittest.main()
