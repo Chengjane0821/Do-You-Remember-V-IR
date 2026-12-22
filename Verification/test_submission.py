@@ -70,6 +70,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "Unity 2022")
         self.reject("documented Unity version")
 
+    def test_utf8_bom_in_version_file(self):
+        self.write("ProjectSettings/ProjectVersion.txt", "\ufeffm_EditorVersion: 6000.0.80f1")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
