@@ -252,6 +252,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("Verification/README.md", "[project](../README.md)")
         self.check()
 
+    def test_shell_crlf(self):
+        self.write("raspberry_pi/scripts/start.sh", "line\r\n")
+        self.reject("Expected LF")
+
 
 if __name__ == "__main__":
     unittest.main()
