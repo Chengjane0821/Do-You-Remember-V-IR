@@ -238,6 +238,11 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "6000.0.80f1 [guide](local)")
         self.reject("untracked link")
 
+    def test_unicode_document(self):
+        self.write("說明.md", "測試")
+        self.write("README.md", "6000.0.80f1 [guide](說明.md)")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
