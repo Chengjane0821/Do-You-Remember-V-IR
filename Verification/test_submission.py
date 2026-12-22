@@ -156,6 +156,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("raspberry_pi/.env.example")
         self.check()
 
+    def test_evidence_module(self):
+        self.tracked.add("raspberry_pi/app/evidence.py")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
