@@ -248,6 +248,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "6000.0.80f1 [guide](Team Notes.md)")
         self.check()
 
+    def test_parent_readme_link(self):
+        self.write("Verification/README.md", "[project](../README.md)")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
