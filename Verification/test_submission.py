@@ -127,6 +127,11 @@ class SubmissionTests(unittest.TestCase):
         (self.root / self.paths[2]).unlink()
         self.reject("Scene does not exist")
 
+    def test_missing_disabled_sample(self):
+        self.add_scene("Assets/Sample.unity", enabled=0)
+        (self.root / self.paths[-1]).unlink()
+        self.reject("Scene does not exist")
+
 
 if __name__ == "__main__":
     unittest.main()
