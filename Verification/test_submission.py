@@ -256,6 +256,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("raspberry_pi/scripts/start.sh", "line\r\n")
         self.reject("Expected LF")
 
+    def test_shell_lf(self):
+        self.write("raspberry_pi/scripts/start.sh", "line\n")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
