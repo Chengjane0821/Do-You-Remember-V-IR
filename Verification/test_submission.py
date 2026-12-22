@@ -74,6 +74,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("ProjectSettings/ProjectVersion.txt", "\ufeffm_EditorVersion: 6000.0.80f1")
         self.check()
 
+    def test_missing_locked_package(self):
+        self.write("Packages/packages-lock.json", '{"dependencies": {}}')
+        self.reject("Missing from Unity package lock")
+
 
 if __name__ == "__main__":
     unittest.main()
