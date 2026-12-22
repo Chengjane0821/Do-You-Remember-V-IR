@@ -184,6 +184,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Slides/~$deck.pptx")
         self.reject("Local artifact")
 
+    def test_maya_cache(self):
+        self.tracked.add("Assets/.mayaSwatches/file.swatch")
+        self.reject("Local artifact")
+
 
 if __name__ == "__main__":
     unittest.main()
