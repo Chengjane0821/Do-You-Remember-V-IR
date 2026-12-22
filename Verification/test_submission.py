@@ -98,6 +98,10 @@ class SubmissionTests(unittest.TestCase):
         self.change(self.settings, "enabled: 1", "enabled: 0")
         self.reject("startup scene")
 
+    def test_wrong_startup_directory(self):
+        self.change(self.settings, "Assets/Scenes/", "Assets/Other/")
+        self.reject("startup scene")
+
 
 if __name__ == "__main__":
     unittest.main()
