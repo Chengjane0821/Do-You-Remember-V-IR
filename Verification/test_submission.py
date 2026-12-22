@@ -90,6 +90,10 @@ class SubmissionTests(unittest.TestCase):
         self.change(self.settings, "enabled: 1", "enabled: 2")
         self.reject("scene format")
 
+    def test_truncated_scene_guid(self):
+        self.change(self.settings, "guid: 000", "guid: 0")
+        self.reject("scene format")
+
 
 if __name__ == "__main__":
     unittest.main()
