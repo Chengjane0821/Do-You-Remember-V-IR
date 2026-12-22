@@ -144,6 +144,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.remove(self.paths[2] + ".meta")
         self.reject("Untracked scene")
 
+    def test_private_environment(self):
+        self.tracked.add("raspberry_pi/.env")
+        self.reject("Local Pi")
+
 
 if __name__ == "__main__":
     unittest.main()
