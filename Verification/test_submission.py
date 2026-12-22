@@ -264,6 +264,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("raspberry_pi/systemd/app.service", "line\r\n")
         self.reject("Expected LF")
 
+    def test_systemd_lf(self):
+        self.write("raspberry_pi/systemd/app.service", "line\n")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
