@@ -123,6 +123,10 @@ class SubmissionTests(unittest.TestCase):
         self.add_scene("Assets/Other/EldersHouse.unity", enabled=0)
         self.check()
 
+    def test_missing_scene_file(self):
+        (self.root / self.paths[2]).unlink()
+        self.reject("Scene does not exist")
+
 
 if __name__ == "__main__":
     unittest.main()
