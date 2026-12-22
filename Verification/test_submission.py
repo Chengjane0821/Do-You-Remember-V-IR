@@ -208,6 +208,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Verification/run-results.xml")
         self.check()
 
+    def test_remote_url(self):
+        self.write("README.md", "6000.0.80f1 [guide](https://example.org/guide)")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
