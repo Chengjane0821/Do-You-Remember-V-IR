@@ -176,6 +176,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("Assets/.DS_Store")
         self.reject("Local artifact")
 
+    def test_windows_thumbnails(self):
+        self.tracked.add("Assets/Thumbs.db")
+        self.reject("Local artifact")
+
 
 if __name__ == "__main__":
     unittest.main()
