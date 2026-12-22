@@ -233,6 +233,11 @@ class SubmissionTests(unittest.TestCase):
         self.write("README.md", "6000.0.80f1 [guide](Assets/Scenes)")
         self.check()
 
+    def test_directory_with_only_local_files(self):
+        self.write("local/a.txt", "", tracked=False)
+        self.write("README.md", "6000.0.80f1 [guide](local)")
+        self.reject("untracked link")
+
 
 if __name__ == "__main__":
     unittest.main()
