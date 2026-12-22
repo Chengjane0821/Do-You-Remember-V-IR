@@ -168,6 +168,10 @@ class SubmissionTests(unittest.TestCase):
         self.tracked.add("raspberry_pi/models/custom/model.onnx")
         self.reject("Model weight")
 
+    def test_model_documentation(self):
+        self.tracked.add("raspberry_pi/models/README.md")
+        self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
