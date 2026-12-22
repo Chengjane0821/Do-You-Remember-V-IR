@@ -82,6 +82,10 @@ class SubmissionTests(unittest.TestCase):
         self.write("Packages/packages-lock.json", '{"dependencies": {"core": {}, "extra": {}}}')
         self.check()
 
+    def test_empty_build_list(self):
+        self.write(self.settings, "")
+        self.reject("scene format")
+
 
 if __name__ == "__main__":
     unittest.main()
